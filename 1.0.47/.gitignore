@@ -1,0 +1,16 @@
+﻿# Runtime artifacts
+runtime/*.jsonl
+runtime/*.json
+runtime/*.log
+runtime/*.tmp
+runtime/__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+.pytest_cache/
+runtime_data/
+# Release archives
+*.zip
+.env
+.env.*

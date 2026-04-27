@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "montrixbot"
+version = "1.0.47"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+# Flat-layout: multiple top-level packages are intentional.
+# Explicit list prevents setuptools auto-discovery failure.
+packages = [
+  "bootstrap",
+  "contracts",
+  "core",
+  "infra",
+  "policy",
+  "real",
+  "scripts",
+  "sim",
+  "ui",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+# Flat-layout: make top-level packages importable in tests without sys.path hacks.
+pythonpath = ["."]
+

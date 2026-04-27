@@ -1,0 +1,30 @@
+from __future__ import annotations
+
+from typing import Any, Dict
+
+
+REAL_STRATEGY_ENTRY_STARTED = "REAL_STRATEGY_ENTRY_STARTED"
+REAL_STRATEGY_LEG_PLACED = "REAL_STRATEGY_LEG_PLACED"
+REAL_STRATEGY_LEG_PARTIAL_FILL = "REAL_STRATEGY_LEG_PARTIAL_FILL"
+REAL_STRATEGY_LEG_FILLED = "REAL_STRATEGY_LEG_FILLED"
+REAL_STRATEGY_RESTART_RECONCILED = "REAL_STRATEGY_RESTART_RECONCILED"
+REAL_STRATEGY_EXTERNAL_MUTATION_DETECTED = "REAL_STRATEGY_EXTERNAL_MUTATION_DETECTED"
+REAL_STRATEGY_RESTORE_STARTED = "REAL_STRATEGY_RESTORE_STARTED"
+REAL_STRATEGY_REPLACE_STARTED = "REAL_STRATEGY_REPLACE_STARTED"
+REAL_STRATEGY_CONTROLLED_CLOSE_STARTED = "REAL_STRATEGY_CONTROLLED_CLOSE_STARTED"
+REAL_STRATEGY_STATE_CHANGED = "REAL_STRATEGY_STATE_CHANGED"
+
+
+def make_strategy_event_payload(
+    *,
+    strategy_id: str,
+    instance_id: str,
+    event_name: str,
+    details: Dict[str, Any] | None = None,
+) -> Dict[str, Any]:
+    return {
+        "strategy_id": str(strategy_id),
+        "instance_id": str(instance_id),
+        "event_name": str(event_name),
+        "details": dict(details or {}),
+    }

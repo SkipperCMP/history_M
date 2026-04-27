@@ -1,0 +1,358 @@
+MontrixBot
+├── .pytest_cache
+│   ├── v
+│   │   └── cache
+│   │       ├── lastfailed
+│   │       └── nodeids
+│   ├── .gitignore
+│   ├── CACHEDIR.TAG
+│   └── README.md
+├── bootstrap
+│   ├── __init__.py
+│   ├── app_context.py
+│   ├── composition_root.py
+│   ├── modes.py
+│   └── wiring.py
+├── contracts
+│   ├── __init__.py
+│   ├── clock.py
+│   ├── data_source.py
+│   ├── events.py
+│   ├── ids.py
+│   ├── intent.py
+│   ├── policy.py
+│   ├── real.py
+│   ├── runtime.py
+│   ├── scoutnotes.py
+│   ├── sim.py
+│   ├── snapshots.py
+│   ├── state.py
+│   ├── storage.py
+│   └── ui_navigation.py
+├── core
+│   ├── clock
+│   │   ├── __init__.py
+│   │   ├── replay_clock.py
+│   │   └── system_clock.py
+│   ├── eventing
+│   │   ├── __init__.py
+│   │   └── bus.py
+│   ├── health
+│   │   ├── __init__.py
+│   │   ├── health_status_service.py
+│   │   ├── live_consistency_checker.py
+│   │   └── real_final_acceptance.py
+│   ├── state
+│   │   ├── __init__.py
+│   │   ├── binder.py
+│   │   └── ssot.py
+│   ├── __init__.py
+│   ├── services.py
+│   └── status_service.py
+├── docs
+│   ├── ARCHITECTURE.md
+│   ├── GOVERNANCE.md
+│   ├── INVARIANTS.md
+│   ├── OBSERVABILITY_AND_DIAGNOSTICS.md
+│   ├── PRODUCT_ROADMAP.md
+│   ├── README.md
+│   ├── REAL_EXECUTION.md
+│   ├── SIM_FRAMEWORK.md
+│   ├── STRATEGY_CATALOG.md
+│   └── UI_CONTRACT.md
+├── infra
+│   ├── storage
+│   │   ├── __init__.py
+│   │   └── file_runtime_io.py
+│   └── __init__.py
+├── policy
+│   ├── trace
+│   │   ├── __init__.py
+│   │   └── trace_store.py
+│   ├── __init__.py
+│   ├── capabilities.py
+│   └── evaluator.py
+├── real
+│   ├── adapters
+│   │   ├── __init__.py
+│   │   ├── binance_spot.py
+│   │   ├── binance_stub.py
+│   │   ├── exchange_base.py
+│   │   └── rate_limit_retry.py
+│   ├── strategies
+│   │   ├── __init__.py
+│   │   ├── rocket2_anchor_contract.py
+│   │   ├── rocket2_anchor_events.py
+│   │   ├── rocket2_anchor_handler.py
+│   │   ├── rocket2_anchor_recovery.py
+│   │   ├── rocket2_anchor_sizing.py
+│   │   └── rocket_2_anchors_strategy.py
+│   ├── __init__.py
+│   ├── enforcement.py
+│   ├── exchange_connection_wizard.py
+│   ├── executor.py
+│   ├── fee_asset_topup.py
+│   ├── gate.py
+│   ├── intent_loop.py
+│   ├── intent_runner.py
+│   ├── manual_confirm.py
+│   ├── manual_execute.py
+│   ├── risk.py
+│   ├── rocket_2_anchors_legacy_strategy.py
+│   ├── strategy_allocator.py
+│   ├── strategy_events.py
+│   ├── strategy_exchange_snapshot.py
+│   ├── strategy_features.py
+│   ├── strategy_locks.py
+│   ├── strategy_order_planner.py
+│   ├── strategy_outcomes.py
+│   ├── strategy_ownership.py
+│   ├── strategy_protection.py
+│   ├── strategy_ranking.py
+│   ├── strategy_recovery_engine.py
+│   ├── strategy_regime.py
+│   ├── strategy_registry.py
+│   ├── strategy_runtime.py
+│   ├── strategy_scoring.py
+│   ├── strategy_selection.py
+│   ├── strategy_signal_scoring.py
+│   ├── strategy_signaling.py
+│   ├── strategy_sizing.py
+│   ├── strategy_state_migrations.py
+│   ├── strategy_state_store.py
+│   ├── strategy_terminal_states.py
+│   └── strategy_timeout_policy.py
+├── runtime
+│   ├── replays
+│   │   ├── run_1e12f21971.decision_trace.jsonl
+│   │   ├── run_1e12f21971.events.jsonl
+│   │   ├── run_1e12f21971.meta.json
+│   │   ├── run_1e12f21971.sessions.json
+│   │   ├── run_5b27ef2ff4.decision_trace.jsonl
+│   │   ├── run_5b27ef2ff4.events.jsonl
+│   │   ├── run_5b27ef2ff4.meta.json
+│   │   └── run_5b27ef2ff4.sessions.json
+│   ├── events.jsonl
+│   ├── state.json
+│   └── status.json
+├── scripts
+│   ├── __init__.py
+│   ├── build_snapshot.py
+│   ├── ci_gate.py
+│   ├── confirm_intent.py
+│   ├── docs_audit.py
+│   ├── exchange_connection_wizard_cli.py
+│   ├── fee_asset_topup_cli.py
+│   ├── headless_smoke.py
+│   ├── incident_mode.py
+│   ├── make_release_zip.ps1
+│   ├── permit_execute.py
+│   ├── remote_command.py
+│   ├── replay_compare.py
+│   ├── soak_sim_1h.py
+│   ├── tree_dump.py
+│   ├── ui_explain.py
+│   ├── ui_live.py
+│   └── ui_live_health.py
+├── sim
+│   ├── data_sources
+│   │   ├── __init__.py
+│   │   ├── market_hints.py
+│   │   ├── scenario_market_hints.py
+│   │   └── timer_source.py
+│   ├── filters
+│   │   ├── __init__.py
+│   │   └── volume.py
+│   ├── indicators
+│   │   ├── __init__.py
+│   │   └── ema.py
+│   ├── strategies
+│   │   ├── __init__.py
+│   │   ├── contracts.py
+│   │   ├── default_registry.py
+│   │   ├── heartbeat.py
+│   │   ├── noop.py
+│   │   ├── registry.py
+│   │   ├── rocket_2_anchors_sim.py
+│   │   ├── threshold_latency.py
+│   │   └── threshold_price.py
+│   ├── __init__.py
+│   ├── engine.py
+│   ├── fidelity.py
+│   ├── passive_sim.py
+│   ├── quality_metrics.py
+│   ├── replay_hash.py
+│   ├── scoutnotes_engine.py
+│   └── trade_sessions.py
+├── tests
+│   ├── test_binance_spot_recovery_api_v1028.py
+│   ├── test_build_snapshot.py
+│   ├── test_build_snapshot_real_strategy_ownership_surface_v1034.py
+│   ├── test_build_snapshot_real_strategy_surfaces_v1031.py
+│   ├── test_build_snapshot_real_strategy_ui_completion_v1040.py
+│   ├── test_build_snapshot_strategy_intelligence_v1043.py
+│   ├── test_core_state_schema_v1.py
+│   ├── test_docs_audit.py
+│   ├── test_event_schema_v1.py
+│   ├── test_event_sim_scout_note_v0315.py
+│   ├── test_event_sim_strategy_proposal_v031.py
+│   ├── test_exchange_connection_wizard_v0605.py
+│   ├── test_fee_asset_topup_v0604.py
+│   ├── test_headless_smoke.py
+│   ├── test_headless_smoke_graceful_shutdown_v0515.py
+│   ├── test_import_boundaries.py
+│   ├── test_live_consistency_checker_v0512.py
+│   ├── test_no_temp_fixes.py
+│   ├── test_policy_capability_matrix_v020.py
+│   ├── test_policy_explicit_allow_v021.py
+│   ├── test_policy_prep_v018.py
+│   ├── test_policy_priority_resolver_v0214.py
+│   ├── test_policy_real_execute_arming_v0600.py
+│   ├── test_policy_reason_registry_v025.py
+│   ├── test_policy_trace_store_normalization_v0516.py
+│   ├── test_policy_trace_tail_allow_v023.py
+│   ├── test_real_binance_filters_v0602.py
+│   ├── test_real_binance_spot_adapter_v0601.py
+│   ├── test_real_executor_exec_token_v0711.py
+│   ├── test_real_executor_panic_stop_v0510.py
+│   ├── test_real_executor_reason_codes_registry_v0516.py
+│   ├── test_real_executor_skeleton_v0600.py
+│   ├── test_real_final_acceptance_v1046.py
+│   ├── test_real_inactivity_under_uncertainty_v0713.py
+│   ├── test_real_intent_confirmed_event_v0706.py
+│   ├── test_real_intent_contract_v1038.py
+│   ├── test_real_intent_events_v0701.py
+│   ├── test_real_intent_loop_v0700.py
+│   ├── test_real_intent_runner_ownership_barrier_v1034.py
+│   ├── test_real_intent_runner_reconcile_barrier_v1033.py
+│   ├── test_real_intent_runner_registry_v1029.py
+│   ├── test_real_intent_runner_v0707.py
+│   ├── test_real_manual_confirm_token_v0705.py
+│   ├── test_real_manual_execute_v0711.py
+│   ├── test_real_rate_limit_retry_v0511.py
+│   ├── test_real_risk_precheck_safe_mode_v0714.py
+│   ├── test_real_rocket_2_anchors_producer_v0704.py
+│   ├── test_real_safe_mode_wiring_v0703.py
+│   ├── test_release_zip_excludes.py
+│   ├── test_rocket2_anchor_contract_v1029.py
+│   ├── test_rocket2_anchor_events_v1039.py
+│   ├── test_rocket2_anchor_handler_v1029.py
+│   ├── test_rocket2_anchor_recovery_v1039.py
+│   ├── test_rocket2_anchor_sizing_v1039.py
+│   ├── test_safe_mode_status_v0501.py
+│   ├── test_sim_deterministic_execution_v0402.py
+│   ├── test_sim_ema_volume_filters_v0314.py
+│   ├── test_sim_engine_strategy_sandbox_v031.py
+│   ├── test_sim_fidelity_levels_v0326.py
+│   ├── test_sim_quality_metrics_run_window_v0327.py
+│   ├── test_sim_quality_metrics_v0325.py
+│   ├── test_sim_replay_clock_v0410.py
+│   ├── test_sim_replay_compare_tool_v0407.py
+│   ├── test_sim_replay_hash_v0401.py
+│   ├── test_sim_replay_incident_mode_v0409.py
+│   ├── test_sim_replay_mvp_artifact_v0404.py
+│   ├── test_sim_replay_runner_v0405.py
+│   ├── test_sim_scenario_market_hints_v0313.py
+│   ├── test_sim_scoutnotes_hygiene_v0315.py
+│   ├── test_sim_strategy_rocket_2_anchors_sim_v037.py
+│   ├── test_sim_strategy_sandbox_v030.py
+│   ├── test_sim_strategy_threshold_latency_v035.py
+│   ├── test_sim_strategy_threshold_price_v036.py
+│   ├── test_soak_sim_1h.py
+│   ├── test_ssot_integrity.py
+│   ├── test_status_cold_start_diagnostics_v0811.py
+│   ├── test_status_explain_completeness_v0820.py
+│   ├── test_status_explain_consistency_v0817.py
+│   ├── test_status_explain_freshness_v0823.py
+│   ├── test_status_explain_readiness_v0819.py
+│   ├── test_status_explain_reason_registry_coverage_v0822.py
+│   ├── test_status_explain_source_matrix_v0821.py
+│   ├── test_status_incident_mode_v0815.py
+│   ├── test_status_incident_replay_readiness_v0810.py
+│   ├── test_status_incident_timeline_v0816.py
+│   ├── test_status_notification_history_v0801.py
+│   ├── test_status_operator_explain_summary_v0818.py
+│   ├── test_status_operator_status_overview_v0813.py
+│   ├── test_status_replay_analysis_v0814.py
+│   ├── test_status_safe_mode_explain_v0812.py
+│   ├── test_status_service_events.py
+│   ├── test_status_service_snapshot_incompatible_v0413.py
+│   ├── test_status_snapshot_freshness_v0800.py
+│   ├── test_storage_snapshot_write.py
+│   ├── test_strategy_allocator_hardening_v1042.py
+│   ├── test_strategy_allocator_v1038.py
+│   ├── test_strategy_features_v1045.py
+│   ├── test_strategy_locks_v1038.py
+│   ├── test_strategy_ranking_v1043.py
+│   ├── test_strategy_recovery_engine_state_update_v1032.py
+│   ├── test_strategy_recovery_engine_v1028.py
+│   ├── test_strategy_regime_v1045.py
+│   ├── test_strategy_scoring_v1043.py
+│   ├── test_strategy_selection_v1043.py
+│   ├── test_strategy_signaling_v1045.py
+│   ├── test_strategy_sizing_v1038.py
+│   ├── test_strategy_state_migrations_v1038.py
+│   ├── test_strategy_state_store_archive_v1042.py
+│   ├── test_strategy_state_store_ownership_view_v1034.py
+│   ├── test_strategy_state_store_recovery_view_v1031.py
+│   ├── test_strategy_state_store_v1028.py
+│   ├── test_strategy_timeout_policy_v1041.py
+│   ├── test_ui_entrypoints_v0210.py
+│   ├── test_ui_explain_json_v0212.py
+│   ├── test_ui_explain_limit_v0213.py
+│   ├── test_ui_explain_panel_v028.py
+│   ├── test_ui_explain_real_intent_chain_v0709.py
+│   ├── test_ui_explain_sim_strategy_tail_v031.py
+│   ├── test_ui_explain_strategy_filter_v033.py
+│   ├── test_ui_explain_strategy_stats_distribution_v034.py
+│   ├── test_ui_live_cli_flags_v0211.py
+│   ├── test_ui_live_cold_start_panel_v0811.py
+│   ├── test_ui_live_dashboard_v029.py
+│   ├── test_ui_live_explain_completeness_panel_v0820.py
+│   ├── test_ui_live_explain_consistency_panel_v0817.py
+│   ├── test_ui_live_explain_freshness_panel_v0823.py
+│   ├── test_ui_live_explain_readiness_panel_v0819.py
+│   ├── test_ui_live_explain_reason_registry_coverage_panel_v0822.py
+│   ├── test_ui_live_explain_source_matrix_panel_v0821.py
+│   ├── test_ui_live_health.py
+│   ├── test_ui_live_incident_mode_panel_v0815.py
+│   ├── test_ui_live_incident_replay_panel_v0810.py
+│   ├── test_ui_live_incident_timeline_panel_v0816.py
+│   ├── test_ui_live_operator_explain_summary_panel_v0818.py
+│   ├── test_ui_live_operator_status_overview_panel_v0813.py
+│   ├── test_ui_live_real_final_acceptance_panel_v1046.py
+│   ├── test_ui_live_real_strategy_ownership_panel_v1034.py
+│   ├── test_ui_live_real_strategy_panels_v1031.py
+│   ├── test_ui_live_real_strategy_recovery_hardening_v1041.py
+│   ├── test_ui_live_real_strategy_ui_completion_v1040.py
+│   ├── test_ui_live_replay_analysis_panel_v0814.py
+│   ├── test_ui_live_safe_mode_explain_panel_v0812.py
+│   ├── test_ui_live_strategy_intelligence_panel_v1044.py
+│   ├── test_ui_live_strategy_signaling_panel_v1045.py
+│   ├── test_ui_no_runtime_writes.py
+│   ├── test_ui_portfolio_panel_v0603.py
+│   └── test_unique_filenames.py
+├── ui
+│   ├── services
+│   │   ├── __init__.py
+│   │   ├── confirm_service.py
+│   │   └── snapshot_service.py
+│   ├── widgets
+│   │   ├── __init__.py
+│   │   ├── explain_panel.py
+│   │   ├── health_panel.py
+│   │   ├── live_dashboard.py
+│   │   └── portfolio_panel.py
+│   ├── __init__.py
+│   └── app.py
+├── .env
+├── .gitignore
+├── 1.0.46.zip
+├── ci_gate.bat
+├── generate_tree.bat
+├── make_release.bat
+├── project_tree.txt
+├── pyproject.toml
+├── SSOT.md
+├── Start_Montrix.bat
+└── VERSION
